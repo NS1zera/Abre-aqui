@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Da uma olhadinha</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #000000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path fill="#ff0080" d="M15 0C7.015 0 0 7.015 0 15s7.015 15 15 15 15-7.015 15-15S22.985 0 15 0zm-3.5 16.25c-1.15 0-2.125-.675-2.125-2.125 0-1.15.675-2.125 2.125-2.125 1.15 0 2.125.675 2.125 2.125 0 1.15-.675 2.125-2.125 2.125zm3.5-9c-1.15 0-2.125-.675-2.125-2.125 0-1.15.675-2.125 2.125-2.125 1.15 0 2.125.675 2.125 2.125 0 1.15-.675 2.125-2.125 2.125z"/></svg>'), auto; 
+      background-size: cover; 
+      animation: fundo-animacao 10s linear infinite; 
+    }
+    @keyframes fundo-animacao {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    p {
+      color:#ff84c2;
+      margin-top: 300px;
+      font-size: 20px;
+    }
+    span {
+      background: linear-gradient(90deg, #ff1058, #ff3689); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      font-size: 23px;
+      font-weight: bold;
+    }
+    h1 {
+      background: linear-gradient(90deg, #ffffff, #f9ebff); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      margin-top: 50px;
+      font-size: 36px;
+    }
+    .botoes {
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      margin-right: 110px;
+    }
+    .botao {
+      padding: 10px 20px;
+      font-size: 20px;
+      background: linear-gradient(90deg, #ff1058, #ff3689);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: transform 0.3s;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .botao:hover { transform: scale(1.1); }
+    #nao { 
+      position: fixed;
+      left: 0;
+      top: 0;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    #nao:hover {
+      transform: scale(1.2);
+      background-color: #f00;
+    }
+  </style>
+</head>
+<body>
+  <div class="pedido">
+    <p>Oeee, Laura! Como vai? Pois bem, <span>estava eu aqui quebrando</span> a cabeça né, pensando em como poderia te chamar pra sair de um jeito <span>descontraído porém interessante</span>, aí lembrei <span>"putz, eu sei fazer site né"</span> então....</p>
+    <h1>Que que tu acha de sair comigo pra fofocar, julgar e fazer algo juntos?</h1>
+  </div>
+  <div class="botoes">
+    <button id="sim" class="botao">Sim</button>
+    <button id="nao" class="botao">Não</button>
+  </div>
+
+  <script>
+    const simButton = document.getElementById('sim');
+    const naoButton = document.getElementById('nao');
+
+    function moverBotaoNao() {
+      const maxX = window.innerWidth - naoButton.offsetWidth;
+      const maxY = window.innerHeight - naoButton.offsetHeight;
+      const newX = Math.floor(Math.random() * maxX);
+      const newY = Math.floor(Math.random() * maxY);
+      naoButton.style.left = `${newX}px`;
+      naoButton.style.top = `${newY}px`;
+    }
+
+    // Fuga no mouse e toque
+    document.addEventListener('mousemove', (e) => {
+      const rect = naoButton.getBoundingClientRect();
+      const dist = Math.sqrt(
+        Math.pow(e.clientX - (rect.left + rect.width / 2), 2) +
+        Math.pow(e.clientY - (rect.top + rect.height / 2), 2)
+      );
+      if (dist < 100) moverBotaoNao();
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      const rect = naoButton.getBoundingClientRect();
+      const dist = Math.sqrt(
+        Math.pow(touch.clientX - (rect.left + rect.width / 2), 2) +
+        Math.pow(touch.clientY - (rect.top + rect.height / 2), 2)
+      );
+      if (dist < 100) moverBotaoNao();
+    });
+
+    // Clique no SIM com suporte ao Safari iOS
+    simButton.addEventListener('click', () => {
+      alert("Aeee! Ótimo kkkk (rindo de nervoso), fico feliz que tenha aceitado. Para mais detalhes, me chama!");
+      requestAnimationFrame(() => {
+        window.location.href = "https://youtu.be/XLUTTA27oFE?si=mtkcBK3j0Mu_X-GM";
+      });
+    });
+  </script>
+</body>
+</html>
